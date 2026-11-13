@@ -16,6 +16,17 @@ public class Student {
     @Column(name = "student age")
     private Integer age;
 
+    @OneToOne(mappedBy = "student")
+    private Profile profile;
+
+    public Profile getProfile() {
+        return profile;
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
+
     public Student() {
     }
 

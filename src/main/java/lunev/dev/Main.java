@@ -5,6 +5,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -30,6 +31,25 @@ public class Main {
         studentService.deleteStudent(1L);
 
         System.out.println(studentService.findAll());
+
+        Profile profile1 = new Profile("My bio", LocalDateTime.now(), student1);
+
+        Session session = sessionFactory.openSession();
+        session.beginTransaction();
+        session.persist(profile1);
+        session.getTransaction().commit();
+
+        session.close();
+
+        session = sessionFactory.openSession();
+
+//        profile1 = session.get(Profile.class, 1L);
+        student1 = session.get(Student.class, 1L);
+        session.beginTransaction();
+        session.remove(profile1);
+        session.remove(student1);
+        session.getTransaction().commit();
+        session.close();
 
     }
 }
