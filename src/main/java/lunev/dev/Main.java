@@ -24,25 +24,40 @@ public class Main {
         session.persist(student2);
         session.getTransaction().commit();
 
-        Student studentById1 = session.get(Student.class, 1);
-        System.out.println("student1: " + studentById1.toString());
+        session.close();
 
-        Student studentById2 = session.createQuery(
-                "SELECT s from Student s where s.id = :id", Student.class)
-                        .setParameter("id", 2)
-                                .getSingleResult();
-        System.out.println("student2: " + studentById2.toString());
+        session = sessionFactory.openSession();
+        student1 = session.merge(student1);
 
-//        Update
         session.beginTransaction();
-        Student studentForUpdate = session.get(Student.class, 1);
-        studentForUpdate.setAge(30);
-        studentForUpdate.setName("Dima");
+        student1.setName("Dima");
+
+        session.detach(student1);
+        student1.setAge(30);
 
         session.getTransaction().commit();
 
+        session.close();
+
+//        Student studentById1 = session.get(Student.class, 1);
+//        System.out.println("student1: " + studentById1.toString());
+//
+//        Student studentById2 = session.createQuery(
+//                "SELECT s from Student s where s.id = :id", Student.class)
+//                        .setParameter("id", 2)
+//                                .getSingleResult();
+//        System.out.println("student2: " + studentById2.toString());
+//
+//        Update
+//        session.beginTransaction();
+//        Student studentForUpdate = session.get(Student.class, 1);
+//        studentForUpdate.setAge(30);
+//        studentForUpdate.setName("Dima");
+//
+//        session.getTransaction().commit();
+
 //        Delete
-        session.beginTransaction();
+//        session.beginTransaction();
 //        Student studentForDelete = session.get(Student.class, 2);
 //        session.remove(studentForDelete);
 
@@ -56,17 +71,22 @@ public class Main {
 //                        .executeUpdate();
 
 //        Поиск всех студентов в БД
-        List<Student> allStudents = session
-                .createQuery("SELECT s FROM Student s", Student.class)
-                        .list();
-
+//        List<Student> allStudents = session
+//                .createQuery("SELECT s FROM Student s", Student.class)
+//                        .list();
+//
 //        Поиск по полю
-        Student studentByName = session.createQuery(
-                        "SELECT s from Student s where s.name = :name", Student.class)
-                .setParameter("name", "Pasha")
-                .getSingleResult();
-        System.out.println("Student by name: " + studentByName.toString());
+//        Student studentByName = session.createQuery(
+//                        "SELECT s from Student s where s.name = :name", Student.class)
+//                .setParameter("name", "Pasha")
+//                .getSingleResult();
+//        System.out.println("Student by name: " + studentByName.toString());
+//
+//        session.beginTransaction();
+//        Student student3 = new Student("Pasha", 20);
+//        session.persist(student3);
+//        session.getTransaction().commit();
 
-        session.close();
+//        session.close();
     }
 }
