@@ -1,5 +1,6 @@
 package lunev.dev;
 
+import lunev.dev.service.ProfileService;
 import lunev.dev.service.StudentService;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -18,6 +19,7 @@ public class Main {
         SessionFactory sessionFactory = context.getBean(SessionFactory.class);
 
         StudentService studentService = context.getBean(StudentService.class);
+        ProfileService profileService = context.getBean(ProfileService.class);
 
         Student student1 = new Student("Vasya", 22);
         Student student2 = new Student("Pasha", 20);
@@ -25,31 +27,10 @@ public class Main {
         studentService.saveStudent(student1);
         studentService.saveStudent(student2);
 
-        System.out.println(studentService.getById(1L));
-        System.out.println(studentService.getById(2L));
-
-        studentService.deleteStudent(1L);
-
-        System.out.println(studentService.findAll());
-
         Profile profile1 = new Profile("My bio", LocalDateTime.now(), student1);
 
-        Session session = sessionFactory.openSession();
-        session.beginTransaction();
-        session.persist(profile1);
-        session.getTransaction().commit();
+        profileService.saveProfile(profile1);
 
-        session.close();
-
-        session = sessionFactory.openSession();
-
-//        profile1 = session.get(Profile.class, 1L);
-        student1 = session.get(Student.class, 1L);
-        session.beginTransaction();
-//        session.remove(profile1);
-        session.remove(student1);
-        session.getTransaction().commit();
-        session.close();
 
     }
 }
