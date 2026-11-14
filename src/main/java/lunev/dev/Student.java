@@ -16,7 +16,7 @@ public class Student {
     @Column(name = "student age")
     private Integer age;
 
-    @OneToOne(mappedBy = "student")
+    @OneToOne(mappedBy = "student", cascade = CascadeType.REMOVE)
     private Profile profile;
 
     public Profile getProfile() {
