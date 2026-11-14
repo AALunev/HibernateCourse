@@ -1,5 +1,6 @@
 package lunev.dev;
 
+import lunev.dev.service.GroupService;
 import lunev.dev.service.ProfileService;
 import lunev.dev.service.StudentService;
 import org.hibernate.Session;
@@ -20,16 +21,22 @@ public class Main {
 
         StudentService studentService = context.getBean(StudentService.class);
         ProfileService profileService = context.getBean(ProfileService.class);
+        GroupService groupService = context.getBean(GroupService.class);
 
-        Student student1 = new Student("Vasya", 22);
-        Student student2 = new Student("Pasha", 20);
+        Group group1 = groupService.saveGroup("1", 2026L);
+        Group group2 = groupService.saveGroup("2", 2026L);
+        Group group3 = groupService.saveGroup("3", 2026L);
+
+        Student student1 = new Student("Vasya", 22, group1);
+        Student student2 = new Student("Pasha", 20, group1);
 
         studentService.saveStudent(student1);
         studentService.saveStudent(student2);
 
-        Profile profile1 = new Profile("My bio", LocalDateTime.now(), student1);
+        var session = sessionFactory.openSession();
+        group1 = session.get(Group.class, 1L);
 
-        profileService.saveProfile(profile1);
+        session.close();
 
 
     }
