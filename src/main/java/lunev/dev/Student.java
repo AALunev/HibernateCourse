@@ -2,6 +2,9 @@ package lunev.dev;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name= "students")
 public class Student {
@@ -23,6 +26,15 @@ public class Student {
     @JoinColumn(name = "group_id")
     private Group group;
 
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "studentCourses",
+            joinColumns = @JoinColumn(name = "student_id", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "course_id", referencedColumnName = "id")
+    )
+    private List<Course> courseList = new ArrayList<>();
+
+
     public Profile getProfile() {
         return profile;
     }
@@ -38,6 +50,22 @@ public class Student {
         this.name = name;
         this.age = age;
         this.group = group;
+    }
+
+    public Group getGroup() {
+        return group;
+    }
+
+    public void setGroup(Group group) {
+        this.group = group;
+    }
+
+    public List<Course> getCourseList() {
+        return courseList;
+    }
+
+    public void setCourseList(List<Course> courseList) {
+        this.courseList = courseList;
     }
 
     public String getName() {
